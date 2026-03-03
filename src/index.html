@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -8,16 +8,36 @@
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
   <body>
-    <load src="./partials/header.html" icon-path="img/sprite.svg#logo" />
+    <div id="loader" class="is-hidden"></div>
+    <section class="pets-section">
+      <div class="container">
+        <h2 class="section-title">Наші хвостики</h2>
+        <p class="section-subtitle">Вони дуже чекають на знайомство з вами</p>
 
-    <main>
-      <!-- Loads the specified .html file -->
-      <load src="./partials/vite-promo.html" />
-      <load src="./partials/badges.html" />
-    </main>
+        <!-- Фільтри -->
+        <ul class="filter-list" id="filter-list">
+          <li>
+            <button class="filter-btn active" data-category="all">Всі</button>
+          </li>
+        </ul>
 
-    <load src="./partials/footer.html" />
+        <!-- Сітка карток -->
+        <ul class="pets-list" id="pets-list"></ul>
 
+        <!-- Кнопка завантаження -->
+        <button type="button" class="load-more-btn" id="load-more">
+          Завантажити ще
+        </button>
+      </div>
+    </section>
+
+    <!-- Модальне вікно -->
+    <div class="modal-backdrop is-hidden" id="modal-pet">
+      <div class="modal-content">
+        <button type="modal-close" id="modal-close">×</button>
+        <div id="modal-data"></div>
+      </div>
+    </div>
     <script type="module" src="./main.js"></script>
   </body>
 </html>
