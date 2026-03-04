@@ -13,14 +13,15 @@ const toggleLoader = (show) => {
   if (show) loader.classList.remove('is-hidden');
   else loader.classList.add('is-hidden');
 };
-// 1. ОТРИМАННЯ КАТЕГОРІЙ 
+
+// 1. Category
  
 async function fetchCategories() {
   try {
     const response = await fetch(`${API_BASE}/categories`);
     const categories = await response.json();
 
-    // Кнопка "Всі" за замовчуванням активна, ID порожній
+    
     let markup = `<li><button type="button" class="filter-btn active" data-id="">Всі</button></li>`;
     
     markup += categories.map(cat => 
@@ -33,31 +34,23 @@ async function fetchCategories() {
   }
 }
 
-/**
- * 2. ОТРИМАННЯ ТВАРИН З БД (маршрут /api/animals)
- */
+ // 2. Animals
+
 async function fetchAnimals(page = 1, categoryId = "") {
   const limit = getLimit();
   
-  // Формуємо URL згідно з документацією: використовуємо 'categoryId'
   let url = `${API_BASE}/animals?page=${page}&limit=${limit}`;
 
   if (categoryId && categoryId !== "") {
-    url += `&categoryId=${categoryId}`; // ПАРАМЕТР ЗГІДНО ДОКУМЕНТАЦІЇ
+    url += `&categoryId=${categoryId}`; 
   }
 
   try {
     const response = await fetch(url);
     const data = await response.json();
-
-    // Дані з вашої схеми: { animals: [...], totalItems: N }
     const animals = data.animals || [];
     const totalItems = data.totalItems || 0;
-
-    // Рендеримо картки. Якщо page 1 — очищуємо список (для нової категорії)
     renderCards(animals, page === 1);
-    
-    // Перевірка видимості кнопки "Завантажити ще" (ТЗ)
     const currentDisplayed = petsList.children.length;
     if (currentDisplayed >= totalItems || animals.length === 0) {
       loadMoreBtn.style.display = "none";
@@ -69,9 +62,8 @@ async function fetchAnimals(page = 1, categoryId = "") {
   }
 }
 
-/**
- * 3. ГЕНЕРАЦІЯ КАРТОК (image, name, species, gender, age, shortDescription)
- */
+// 3. Pet card
+
 function renderCards(animals, isNewSearch) {
   const markup = animals.map(pet => `
     <li class="pet-card">
@@ -101,38 +93,25 @@ function renderCards(animals, isNewSearch) {
   }
 }
 
-/**
- * 4. ОБРОБНИКИ ПОДІЙ
- */
+// 4. Event
 
-// Фільтрація: клік по категоріях
 filterList.addEventListener('click', async (e) => {
   const btn = e.target.closest('.filter-btn');
   if (!btn) return;
-
-  // Стилі акценту (ТЗ)
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-
-  // Новий запит до БД за вибраною категорією
   currentCategoryId = btn.dataset.id; 
   currentPage = 1;
-
   await fetchAnimals(currentPage, currentCategoryId);
 });
 
-// Кнопка "Завантажити ще" (ТЗ)
 loadMoreBtn.addEventListener('click', async () => {
   currentPage += 1;
-  // Додає наступну порцію саме поточної категорії
   await fetchAnimals(currentPage, currentCategoryId);
 });
 
-
-/**
- * ЗАПУСК ПРИ ВІДКРИТТІ (ТЗ)
- */
 document.addEventListener('DOMContentLoaded', () => {
-  fetchCategories(); // Завантажуємо кнопки фільтрів
-  fetchAnimals(1, ""); // Завантажуємо перші 8/9 тварин (Всі)
+  fetchCategories();
+  fetchAnimals(1, "");
 });
+
